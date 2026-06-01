@@ -29,6 +29,23 @@ Each `Day-*` folder includes:
 | Day-1 | Classes & objects, constructors (default/parameterized/overloading), access modifiers basics, stack vs heap object creation | [`Day-1`](Day-1) |
 | Day-2 | Encapsulation using getters/setters, validation + invariants, safe state updates (`marks`, `age`, `price`, `balance`)       | [`Day-2`](Day-2) |
 | Day-3 | Inheritance syntax, types of inheritance, method overriding, `protected`, calling base method with `Base::method()`         | [`Day-3`](Day-3) |
+| Day-4 | | [`Day-4`](Day-4) |
+| Day-5 | | [`Day-5`](Day-5) |
+| Day-6 | | [`Day-6`](Day-6) |
+| Day-7 | | [`Day-7`](Day-7) |
+| Day-8 | | [`Day-8`](Day-8) |
+| Day-9 | | [`Day-9`](Day-9) |
+| Day-10 | | [`Day-10`](Day-10) |
+| Day-11 | | [`Day-11`](Day-11) |
+| Day-12 | | [`Day-12`](Day-12) |
+| Day-13 | | [`Day-13`](Day-13) |
+| Day-14 | | [`Day-14`](Day-14) |
+| Day-15 | | [`Day-15`](Day-15) |
+| Day-16 | | [`Day-16`](Day-16) |
+| Day-17 | | [`Day-17`](Day-17) |
+| Day-18 | | [`Day-18`](Day-18) |
+| Day-19 | | [`Day-19`](Day-19) |
+| Day-20 | | [`Day-20`](Day-20) |
 
 ## How to use this repo (revision mode)
 
@@ -49,3 +66,4 @@ If you have `g++` installed (MinGW / MSYS2 / etc.):
 
 - Some `.cpp` files are written like **learning notes** (multiple small examples in one file). If something doesn’t compile, treat it as reference snippets and copy the relevant part into a clean file.
 - The goal is correctness + clarity, not advanced C++ features (yet).
+w
