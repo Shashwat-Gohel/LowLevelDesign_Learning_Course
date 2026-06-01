@@ -30,7 +30,13 @@
 - Calling base implementation explicitly is possible:
   - `BaseClass::method()` (I used `vehicle::display()` in `codingTask2.cpp`).
 
-### 3) Access in inheritance
+### 3) Method overloading (compile-time behavior concept)
+- Same method name, **different parameter list** (number/type/order of params) in the *same class*.
+- Used to offer multiple ways to perform the “same action”:
+  - Example idea: `print()`, `print(string)`, `print(string,int)`
+- Note: this day’s code focuses on inheritance/overriding; overloading is a separate concept (commonly grouped with polymorphism).
+
+### 4) Access in inheritance
 - `protected` members (like `salary`) are accessible in derived classes but still hidden from outside code.
 
 ## Design reminders (from my notes)
