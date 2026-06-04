@@ -31,7 +31,7 @@ Each `Day-*` folder includes:
 | Day-3 | Inheritance syntax, types of inheritance, method overriding, `protected`, calling base method with `Base::method()`         | [`Day-3`](Day-3) |
 | Day-4 | Polymorphism: Overloading, Overriding, Virtual Functions, Binding | [`Day-4`](Day-4) |
 | Day-5 | Abstraction: Abstract Classes and Pure Virtual Functions | [`Day-5`](Day-5) |
-| Day-6 | | [`Day-6`](Day-6) |
+| Day-6 | Relationships in OOP: Association, Aggregation, and Composition | [`Day-6`](Day-6) |
 | Day-7 | | [`Day-7`](Day-7) |
 | Day-8 | | [`Day-8`](Day-8) |
 | Day-9 | | [`Day-9`](Day-9) |
