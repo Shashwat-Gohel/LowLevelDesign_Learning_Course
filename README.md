@@ -34,8 +34,8 @@ Each `Day-*` folder includes:
 | Day-6 | Relationships in OOP: Association, Aggregation, and Composition | [`Day-6`](Day-6) |
 | Day-7 | SRP and Cohesion in Object-Oriented Design| [`Day-7`](Day-7) |
 | Day-8 | Open Closed Principle (OCP)| [`Day-8`](Day-8) |
-| Day-9 | | [`Day-9`](Day-9) |
-| Day-10 | | [`Day-10`](Day-10) |
+| Day-9 | Liskov Substitution Principle (LSP)| [`Day-9`](Day-9) |
+| Day-10 | Interface Segregation Principle (ISP) | [`Day-10`](Day-10) |
 | Day-11 | | [`Day-11`](Day-11) |
 | Day-12 | | [`Day-12`](Day-12) |
 | Day-13 | | [`Day-13`](Day-13) |
