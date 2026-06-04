@@ -20,3 +20,6 @@ public:
         }
     }
 };
+//This is an bad design for Open CLose Principle because for every new payment type we need 
+// to modify teh existing code, and due to this bugs may be introduced
+// Solution to OCP is to use "ABSTRACTION".
