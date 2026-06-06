@@ -424,6 +424,13 @@ Avoid Singleton when:
 - Static instance
 - Static getter
 
+## Single Cheat Sheet For Singleton
+1. Private Constructor
+2. Static Instance
+3. Static getInstance()
+4. Create Once
+5. Return Same Object
+
 ## Summary
 - `completeSingleton.cpp` shows the basic Logger Singleton.
 - `ApplicationLogger.cpp` shows both normal and safer local-static Singleton style.
