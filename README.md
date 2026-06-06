@@ -36,7 +36,7 @@ Each `Day-*` folder includes:
 | Day-8 | Open Closed Principle (OCP)| [`Day-8`](Day-8) |
 | Day-9 | Liskov Substitution Principle (LSP)| [`Day-9`](Day-9) |
 | Day-10 | Interface Segregation Principle (ISP) | [`Day-10`](Day-10) |
-| Day-11 | | [`Day-11`](Day-11) |
+| Day-11 | Dependencies Inversion Principle (DIP)| [`Day-11`](Day-11) |
 | Day-12 | | [`Day-12`](Day-12) |
 | Day-13 | | [`Day-13`](Day-13) |
 | Day-14 | | [`Day-14`](Day-14) |
