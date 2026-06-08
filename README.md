@@ -37,10 +37,10 @@ Each `Day-*` folder includes:
 | Day-9 | Liskov Substitution Principle (LSP)| [`Day-9`](Day-9) |
 | Day-10 | Interface Segregation Principle (ISP) | [`Day-10`](Day-10) |
 | Day-11 | Dependencies Inversion Principle (DIP)| [`Day-11`](Day-11) |
-| Day-12 | | [`Day-12`](Day-12) |
-| Day-13 | | [`Day-13`](Day-13) |
-| Day-14 | | [`Day-14`](Day-14) |
-| Day-15 | | [`Day-15`](Day-15) |
+| Day-12 | Singleton Design Pattern| [`Day-12`](Day-12) |
+| Day-13 | Factory Design Pattern| [`Day-13`](Day-13) |
+| Day-14 | Stratergy Design Pattern| [`Day-14`](Day-14) |
+| Day-15 | Observer Design Pattern| [`Day-15`](Day-15) |
 | Day-16 | | [`Day-16`](Day-16) |
 | Day-17 | | [`Day-17`](Day-17) |
 | Day-18 | | [`Day-18`](Day-18) |

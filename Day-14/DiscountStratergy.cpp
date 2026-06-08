@@ -1,3 +1,4 @@
+// MOST COMMONLY ASKED INTERVIEW LEVEL QUESTION FOR STRATERGY PATTERN
 #include <iostream>
 using namespace std;
 class DiscountStrategy{
