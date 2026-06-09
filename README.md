@@ -43,7 +43,7 @@ Each `Day-*` folder includes:
 | Day-15 | Observer Design Pattern| [`Day-15`](Day-15) |
 | Day-16 | Builder Design Pattern| [`Day-16`](Day-16) |
 | Day-17 | Adapter Design Pattern| [`Day-17`](Day-17) |
-| Day-18 | | [`Day-18`](Day-18) |
+| Day-18 | UML, Requirement Analysis & LLD Design Thinking| [`Day-18`](Day-18) |
 | Day-19 | | [`Day-19`](Day-19) |
 | Day-20 | | [`Day-20`](Day-20) |
 | Day-21 | | [`Day-21`](Day-21) |
