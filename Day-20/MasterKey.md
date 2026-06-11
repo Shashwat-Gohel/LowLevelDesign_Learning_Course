@@ -16,8 +16,8 @@ flowchart TD
     rel --> beh[5. Behavior Identification]
     beh --> solid[6. SOLID Principles Check]
     solid --> pat[7. Design Pattern Check]
-    pat --> class[8. Class Diagram & API Design]
-    class --> code[9. Clean Code Implementation]
+    pat --> cls[8. Class Diagram & API Design]
+    cls --> code[9. Clean Code Implementation]
 
     style req fill:#4A90E2,stroke:#357ABD,stroke-width:2px,color:#fff
     style code fill:#2ECC71,stroke:#27AE60,stroke-width:2px,color:#fff
