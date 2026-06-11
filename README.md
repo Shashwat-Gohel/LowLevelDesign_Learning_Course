@@ -44,9 +44,9 @@ Each `Day-*` folder includes:
 | Day-16 | Builder Design Pattern| [`Day-16`](Day-16) |
 | Day-17 | Adapter Design Pattern| [`Day-17`](Day-17) |
 | Day-18 | UML, Requirement Analysis & LLD Design Thinking| [`Day-18`](Day-18) |
-| Day-19 | | [`Day-19`](Day-19) |
-| Day-20 | | [`Day-20`](Day-20) |
-| Day-21 | | [`Day-21`](Day-21) |
+| Day-19 | Library Management System | [`Day-19`](Day-19) |
+| Day-20 | Parking Lot System | [`Day-20`](Day-20) |
+| Day-21 | ATM System | [`Day-21`](Day-21) |
 | Day-22 | | [`Day-22`](Day-22) |
 | Day-23 | | [`Day-23`](Day-23) |
 | Day-24 | | [`Day-24`](Day-24) |
