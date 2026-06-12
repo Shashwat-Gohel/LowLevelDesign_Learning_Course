@@ -24,7 +24,7 @@ Whenever I evaluate an inheritance relationship, I ask two questions:
 
 If the answer is **No**:
 
-❌ Do not use inheritance.
+**Incorrect:** Do not use inheritance.
 
 ---
 
@@ -34,7 +34,7 @@ If the answer is **No**:
 
 If the answer is **No**:
 
-❌ LSP is violated.
+**Incorrect:** LSP is violated.
 
 ---
 

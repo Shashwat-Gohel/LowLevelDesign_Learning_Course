@@ -1,10 +1,10 @@
-# 🗝️ Master Key: Low-Level Design (LLD) Interview Cheat Sheet
+# Master Key: Low-Level Design (LLD) Interview Cheat Sheet
 
 This guide serves as a comprehensive, structured framework for cracking any Low-Level Design (LLD) interview. Use it as a mental model and a quick revision sheet.
 
 ---
 
-## 🧭 The Core Interview Flow
+## The Core Interview Flow
 
 When presented with an LLD problem, execute these steps sequentially. Never skip ahead directly to coding.
 
@@ -25,12 +25,11 @@ flowchart TD
 
 ---
 
-## 🛠️ Step 1: Requirement Clarification
+## Step 1: Requirement Clarification
 
 Do not make assumptions. Actively ask questions to scope down the system.
 
-> [!IMPORTANT]
-> **Key Questions to Ask the Interviewer:**
+> **Important:** **Key Questions to Ask the Interviewer:**
 > * **Core Features:** "What are the primary use cases we want to support in the next 30 minutes?"
 > * **User Actions:** "What operations can actor X perform? What about actor Y?"
 > * **Out of Scope:** "Are features like payment processing, notifications, or user registration in scope, or can we mock them?"
@@ -39,11 +38,11 @@ Do not make assumptions. Actively ask questions to scope down the system.
 
 ---
 
-## 🏷️ Step 2: Entity Identification
+## Step 2: Entity Identification
 
 Scan the requirements for **nouns** and group them into these five design buckets:
 
-### 🗂️ Entity Classification Matrix
+### Entity Classification Matrix
 
 | Category | Definition | Standard Interview Examples |
 | :--- | :--- | :--- |
@@ -55,19 +54,18 @@ Scan the requirements for **nouns** and group them into these five design bucket
 
 ---
 
-## 📋 Step 3: Responsibility Assignment
+## Step 3: Responsibility Assignment
 
 For each identified entity, define its data boundaries and functional limits.
 
-> [!TIP]
-> **Rules for Clean Responsibility Design:**
+> **Tip:** **Rules for Clean Responsibility Design:**
 > * **Single Responsibility Principle (SRP):** One class = One reason to change.
 > * **Encapsulation:** Entities should own their data and validate their own invariants (e.g., a `ParkingSpot` updates its own `isOccupied` state; a `ParkingLot` should not directly modify a spot's internal boolean).
 > * **Define Non-Responsibilities:** Document what a class should **NOT** do. For example, a `ParkingLot` coordinates spots but does not calculate fees.
 
 ---
 
-## 🔗 Step 4: Relationship Modeling
+## Step 4: Relationship Modeling
 
 Identify how objects interact and establish their lifetime dependencies.
 
@@ -92,27 +90,27 @@ classDiagram
     }
 ```
 
-### 🤝 Relationship Rules of Thumb
+### Relationship Rules of Thumb
 
 #### 1. Association
 * **Check:** Do both objects exist independently? Do they simply interact temporarily?
-* **Example:** `Customer` ↔ `Order`. A Customer can exist without an Order, and an Order can exist (as a record) even if the Customer profile is deactivated.
+* **Example:** `Customer` <-> `Order`. A Customer can exist without an Order, and an Order can exist (as a record) even if the Customer profile is deactivated.
 
 #### 2. Aggregation (Weak Ownership)
 * **Check:** Is there a Part-Whole relationship where the child can outlive the parent?
-* **Example:** `Library` ↔ `Book`. If a library branch closes, the physical books are transferred elsewhere; they are not destroyed.
+* **Example:** `Library` <-> `Book`. If a library branch closes, the physical books are transferred elsewhere; they are not destroyed.
 
 #### 3. Composition (Strong Ownership)
 * **Check:** If the parent object is deleted, are the child objects deleted with it?
-* **Example:** `Order` ↔ `OrderItem`. An `OrderItem` has no meaning or existence outside of its parent `Order`.
+* **Example:** `Order` <-> `OrderItem`. An `OrderItem` has no meaning or existence outside of its parent `Order`.
 
 #### 4. Inheritance (IS-A)
 * **Check:** Does it pass the `IS-A` relationship test?
-* **Example:** `Car` is a `Vehicle` (Valid ✅). `Book` is a `Borrow` (Invalid ❌ — a book is a physical entity, borrowing is a transaction/relationship).
+* **Example:** `Car` is a `Vehicle` (Valid **Correct:**). `Book` is a `Borrow` (Invalid **Incorrect:** — a book is a physical entity, borrowing is a transaction/relationship).
 
 ---
 
-## ⚡ Step 5: Behaviors & Method Definition
+## Step 5: Behaviors & Method Definition
 
 Turn requirements into **verbs** that map to class methods.
 
@@ -121,7 +119,7 @@ Turn requirements into **verbs** that map to class methods.
 
 ---
 
-## 🏛️ Step 6: SOLID Check
+## Step 6: SOLID Check
 
 Run a quick mental audit of your class designs before writing code:
 
@@ -133,7 +131,7 @@ Run a quick mental audit of your class designs before writing code:
 
 ---
 
-## 🎨 Step 7: Design Pattern Selection
+## Step 7: Design Pattern Selection
 
 Identify patterns to handle complex configurations, algorithm variations, and state changes.
 
@@ -150,20 +148,16 @@ Identify patterns to handle complex configurations, algorithm variations, and st
 
 ---
 
-## ⚠️ Top Mistakes to Avoid in LLD Interviews
+## Top Mistakes to Avoid in LLD Interviews
 
-> [!WARNING]
-> **1. The "God Class" Anti-Pattern**
+> **Warning:** **1. The "God Class" Anti-Pattern**
 > Creating a single controller class (e.g., `LibraryController` or `ParkingLotManager`) that does all the work while other classes are just dumb data holders. Distribute behaviors.
 
-> [!WARNING]
-> **2. Hardcoding Strings and If-Else Chains**
+> **Warning:** **2. Hardcoding Strings and If-Else Chains**
 > Checking object types using strings (e.g., `if (type == "CAR")`). Replace string checks with polymorphism or enums.
 
-> [!WARNING]
-> **3. Skipping Design Patterns**
+> **Warning:** **3. Skipping Design Patterns**
 > Forgetting to apply patterns like **State** or **Strategy** when handling state machines or varying behaviors. Interviewers actively look for these.
 
-> [!WARNING]
-> **4. Lack of Exception Handling & Concurrency Awareness**
+> **Warning:** **4. Lack of Exception Handling & Concurrency Awareness**
 > Writing code that assumes perfect inputs and single-threaded execution. Address edge cases, throw exceptions, and mention lock boundaries (e.g., double-booking preventions).

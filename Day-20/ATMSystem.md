@@ -1,6 +1,6 @@
 # ATM System - Complete LLD Interview Guide
 
-## 📌 Problem Statement
+## Problem Statement
 
 Design a robust, secure, and state-driven Low-Level Design (LLD) for an **Automated Teller Machine (ATM) System**.
 
@@ -13,7 +13,7 @@ The system must support the following core capabilities:
 
 ---
 
-## 🧭 How to Answer in an LLD Interview
+## How to Answer in an LLD Interview
 
 When an interviewer asks you to **"Design an ATM System"**, **DO NOT** jump straight to coding class skeletons. Follow this sequential, structured workflow to demonstrate professional design thinking:
 
@@ -31,7 +31,7 @@ flowchart TD
 
 ---
 
-## 🛠️ Step 1: Requirement Clarification
+## Step 1: Requirement Clarification
 
 Before modeling, clarify constraints and requirements to bound the scope of the ATM system:
 
@@ -45,7 +45,7 @@ Before modeling, clarify constraints and requirements to bound the scope of the 
 
 ---
 
-## 🏷️ Step 2: Identify Entities
+## Step 2: Identify Entities
 
 Extract domain entities by isolating the **nouns** from our requirements.
 
@@ -61,7 +61,7 @@ Extract domain entities by isolating the **nouns** from our requirements.
 
 ---
 
-## 📋 Step 3: Responsibility Assignment
+## Step 3: Responsibility Assignment
 
 Assign responsibilities to each entity, keeping the boundaries focused to respect the **Single Responsibility Principle (SRP)**.
 
@@ -93,7 +93,7 @@ Assign responsibilities to each entity, keeping the boundaries focused to respec
 
 ---
 
-## 🔗 Step 4: Relationship Modeling
+## Step 4: Relationship Modeling
 
 Designing an ATM requires handling complex transitions and hardware composition.
 
@@ -173,13 +173,13 @@ classDiagram
 ```
 
 ### Key Relationships Explained:
-* **Composition (ATM ↔ Components):** The ATM composite class physically owns `CardReader`, `CashDispenser`, `Screen`, `Keypad`, and `Printer`. Removing the physical machine destroys all nested components.
-* **State Pattern (ATM ↔ ATMState):** The ATM delegation references an `ATMState` object. It changes behavior dynamically by changing the concrete state subclass assigned to it.
+* **Composition (ATM <-> Components):** The ATM composite class physically owns `CardReader`, `CashDispenser`, `Screen`, `Keypad`, and `Printer`. Removing the physical machine destroys all nested components.
+* **State Pattern (ATM <-> ATMState):** The ATM delegation references an `ATMState` object. It changes behavior dynamically by changing the concrete state subclass assigned to it.
 * **Inheritance (Transaction Hierarchy):** Specialized transactions (`Withdrawal`, `Deposit`, `BalanceInquiry`) inherit common execution traits from the parent `Transaction` abstraction.
 
 ---
 
-## ⚡ Step 5: Identify Behaviors
+## Step 5: Identify Behaviors
 
 Core behaviors mapped to functional classes:
 
@@ -200,7 +200,7 @@ Core behaviors mapped to functional classes:
 
 ---
 
-## 🏛️ SOLID Principles Applied
+## SOLID Principles Applied
 
 Applying SOLID principles prevents design rigidities and keeps the codebase robust:
 
@@ -221,7 +221,7 @@ Applying SOLID principles prevents design rigidities and keeps the codebase robu
 
 ---
 
-## 🎨 Design Patterns Used
+## Design Patterns Used
 
 ### 1. State Design Pattern (Essential)
 * **Problem:** An ATM goes through multiple states: *Idle*, *Card Read*, *PIN Entered*, *Transaction Selected*, *Dispensing*, *Maintenance*. Managing this with `if-else` or `switch` blocks leads to complex, unmaintainable state trees.
@@ -240,7 +240,7 @@ Applying SOLID principles prevents design rigidities and keeps the codebase robu
 
 ---
 
-## 🙋 Common Interview Follow-up Questions
+## Common Interview Follow-up Questions
 
 ### Q1: How do you handle a system failure mid-transaction (e.g., power failure or cash jam)?
 > Transactions must be **atomic**. We track transactions in a persistent ledger (log/journal) before dispensing cash. If the hardware fails to dispense notes:
@@ -263,27 +263,23 @@ Applying SOLID principles prevents design rigidities and keeps the codebase robu
 
 ---
 
-## ⚠️ Common Mistakes to Avoid
+## Common Mistakes to Avoid
 
-> [!WARNING]
-> **Mistake 1: Giant Switch Statements for States**
+> **Warning:** **Mistake 1: Giant Switch Statements for States**
 > Implementing states via `switch(currentState)` inside the ATM class. This is hard to maintain and prone to bugs when adding new states. Use the **State Pattern**.
 
-> [!WARNING]
-> **Mistake 2: Hardcoded Cash Dispensation**
+> **Warning:** **Mistake 2: Hardcoded Cash Dispensation**
 > Writing direct division logic inside the `ATM` class to dispense notes. Use **Chain of Responsibility** to decouple cash handling logic from the main controller.
 
-> [!WARNING]
-> **Mistake 3: Direct Bank Database Connection**
+> **Warning:** **Mistake 3: Direct Bank Database Connection**
 > Allowing the `ATM` class to directly connect to and manipulate bank account databases. The ATM must communicate with a high-level API proxy wrapper (`BankService`).
 
-> [!WARNING]
-> **Mistake 4: Missing Ledger/Journal Log**
+> **Warning:** **Mistake 4: Missing Ledger/Journal Log**
 > Designing the ATM without a local audit system. Since physical cash is involved, every hardware operation (reading, card intake, note count, eject) must be logged locally for security audit purposes.
 
 ---
 
-## 🏁 Final Interview Summary
+## Final Interview Summary
 
 When designing an ATM system, follow this sequence:
 1. **Clarify Requirements:** Supported transactions, card locks, cash notes.

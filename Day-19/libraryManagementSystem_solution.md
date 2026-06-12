@@ -196,13 +196,13 @@ User (abstract)
 └── Librarian
 ```
 
-**Test:** Is Member a User? Yes. Is Librarian a User? Yes. ✓
+**Test:** Is Member a User? Yes. Is Librarian a User? Yes. **Valid:**
 
 **Rationale:** Both are users with base identity but different roles/responsibilities.
 
 ---
 
-### Composition: Book ↔ BookCopy
+### Composition: Book  BookCopy
 
 ```
 Book ●─── BookCopy
@@ -211,12 +211,12 @@ Book ●─── BookCopy
 ```
 
 - **Strong ownership:** BookCopy ceases to make sense if Book is deleted
-- **Lifecycle:** Delete Book → all copies deleted
-- **Example:** "Harry Potter" book deleted → Copy#1, Copy#2 all removed
+- **Lifecycle:** Delete Book  all copies deleted
+- **Example:** "Harry Potter" book deleted  Copy#1, Copy#2 all removed
 
 ---
 
-### Aggregation: Library ↔ Books & Members
+### Aggregation: Library - Books & Members
 
 ```
 Library ⊕─── Book
@@ -227,22 +227,22 @@ Library ⊕─── Book
 ```
 
 - **Weak ownership:** Books exist before library; could be reassigned
-- **Lifecycle:** Delete Library → Books still exist (in database)
+- **Lifecycle:** Delete Library - Books still exist (in database)
 - **Rationale:** Books are catalogued items; library is logical grouping
 
 ---
 
-### Association: Member ↔ Book
+### Association: Member  Book
 
 ```
-Member ←─→ Book
+Member ─ Book
   (borrows,
    reserves)
 ```
 
 - **Weak relationship:** Member exists without borrowing; Book exists without borrowers
 - **Transient:** Relationship created/destroyed dynamically
-- **Cardinality:** 1 Member ↔ many Books, 1 Book ↔ many Members
+- **Cardinality:** 1 Member  many Books, 1 Book  many Members
 
 ---
 
@@ -360,12 +360,12 @@ Each class has one reason to change:
 **Example (SRP Violation):**
 
 ```
-❌ OrderService
+**Incorrect:** OrderService
   - Process payment
   - Send notifications
   - Track delivery
 
-✅ Separated:
+**Correct:** Separated:
   - OrderService (orchestrator)
   - PaymentService
   - NotificationService
@@ -394,7 +394,7 @@ FineCalculationStrategy (interface)
 Subtypes must be substitutable for base types:
 
 ```
-User user = new Member(...);  // ✓ Valid
+User user = new Member(...);  // **Valid:** Valid
 user.someUserMethod();         // Works correctly
 ```
 
@@ -405,12 +405,12 @@ user.someUserMethod();         // Works correctly
 No class should depend on interfaces it doesn't use:
 
 ```
-❌ UserOperations (interface)
+**Incorrect:** UserOperations (interface)
   - borrowBook()
   - addBook()          // Librarian only
   - returnBook()
 
-✅ Separated:
+**Correct:** Separated:
   interface MemberOperations { borrowBook(); returnBook(); }
   interface LibrarianOperations { addBook(); removeBook(); }
 ```
@@ -422,10 +422,10 @@ No class should depend on interfaces it doesn't use:
 Depend on abstractions, not concretions:
 
 ```
-❌ Bad:
+**Incorrect:** Bad:
   Member depends on BorrowRecordDAO (concrete)
 
-✅ Good:
+**Correct:** Good:
   Member depends on IBorrowRecordRepository (interface)
   IoC container injects actual implementation
 ```

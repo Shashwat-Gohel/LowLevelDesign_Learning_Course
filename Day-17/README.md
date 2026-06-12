@@ -31,7 +31,7 @@ void checkout(PaymentGateway* gateway) {
 
 // But Stripe has a different interface and doesn't implement PaymentGateway
 Stripe* stripe = new Stripe();
-checkout(stripe); // ❌ Error: Incompatible type, cannot convert Stripe* to PaymentGateway*
+checkout(stripe); // **Incorrect:** Error: Incompatible type, cannot convert Stripe* to PaymentGateway*
 ```
 
 ### With Adapter (Using a Wrapper - Good Design)
@@ -158,11 +158,10 @@ int main() {
 
 ## Class Adapter vs Object Adapter
 
-> [!NOTE]
-> There are two flavors of the Adapter Pattern:
+> **Note:** There are two flavors of the Adapter Pattern:
 > 1. **Object Adapter (Composition - Recommended):** The adapter implements the target interface and contains an *instance* of the adaptee. (This is what is used in our code files).
 > 2. **Class Adapter (Inheritance):** The adapter uses *multiple inheritance* (inherits from both the Target class and the Adaptee class). 
->    - ⚠️ **Drawback:** It is tightly coupled to both classes and is generally discouraged in C++ due to the complexities of multiple inheritance (e.g., name clashes, diamond problem).
+>    - **Warning:** **Drawback:** It is tightly coupled to both classes and is generally discouraged in C++ due to the complexities of multiple inheritance (e.g., name clashes, diamond problem).
 
 ---
 

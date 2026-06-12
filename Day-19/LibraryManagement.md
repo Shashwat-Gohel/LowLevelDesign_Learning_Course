@@ -11,7 +11,7 @@ This document covers the systematic **LLD design process** that applies to **eve
 The complete sequence:
 
 ```
-Requirements → Entities → Responsibilities → Relationships → Design → Code
+Requirements  Entities  Responsibilities  Relationships  Design  Code
 ```
 
 This is the **roadmap** for every LLD interview.
@@ -109,9 +109,9 @@ Ask: **"Who should do what?"** Each class gets exactly one responsibility.
 
 #### Good vs Bad Examples
 
-❌ **Bad:** Order class handles payment, delivery, notifications, tracking, inventory. (God Class)
+**Incorrect:** **Bad:** Order class handles payment, delivery, notifications, tracking, inventory. (God Class)
 
-✅ **Good:** Break into OrderService, PaymentService, DeliveryService, NotificationService.
+**Correct:** **Good:** Break into OrderService, PaymentService, DeliveryService, NotificationService.
 
 #### Library System Responsibilities
 
@@ -133,7 +133,7 @@ This is **heavily tested** in interviews. Know the differences.
 #### Association (Weakest Bond)
 
 ```
-Member ↔ Book
+Member  Book
 ```
 
 - Member borrows books
@@ -185,8 +185,8 @@ User
 
 **Test:** Is X a type of Y?
 
-- Is Member a User? → Yes ✓
-- Is BorrowRecord a Book? → No ✗
+- Is Member a User?  Yes **Valid:**
+- Is BorrowRecord a Book?  No **Invalid:**
 
 **Key Rule:** Use inheritance only when the IS-A test passes.
 
@@ -196,9 +196,9 @@ User
 
 ### Mistake 1: Coding Before Design
 
-❌ **Wrong sequence:** Code → Design → Refactor
+**Incorrect:** **Wrong sequence:** Code  Design  Refactor
 
-✅ **Correct sequence:** Requirements → Entities → Responsibilities → Relationships → Design → Code
+**Correct:** **Correct sequence:** Requirements  Entities  Responsibilities  Relationships  Design  Code
 
 **Interview Tip:** Spend 5–10 minutes on design, then code.
 
@@ -206,9 +206,9 @@ User
 
 ### Mistake 2: Forgetting BookCopy
 
-❌ **Bad:** Book class with `List<copies>`
+**Incorrect:** **Bad:** Book class with `List<copies>`
 
-✅ **Good:** Separate BookCopy class with status, location, barcode
+**Correct:** **Good:** Separate BookCopy class with status, location, barcode
 
 **Why?** Different copies have different states (borrowed, available, lost). Mixing this into Book violates SRP.
 
@@ -216,17 +216,17 @@ User
 
 ### Mistake 3: Wrong Relationships
 
-❌ **Bad:** Reservation IS-A Book (inheritance)
+**Incorrect:** **Bad:** Reservation IS-A Book (inheritance)
 
-✅ **Good:** Reservation REFERENCES Book (association)
+**Correct:** **Good:** Reservation REFERENCES Book (association)
 
 ---
 
 ### Mistake 4: Missing Service/Manager Classes
 
-❌ **Bad:** Direct Book.borrow() method
+**Incorrect:** **Bad:** Direct Book.borrow() method
 
-✅ **Good:** LibraryService.borrowBook(member, bookCopy) with validation
+**Correct:** **Good:** LibraryService.borrowBook(member, bookCopy) with validation
 
 **Why?** Centralizes business logic, enables validation, supports extensibility.
 

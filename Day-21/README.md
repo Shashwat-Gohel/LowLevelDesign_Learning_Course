@@ -9,8 +9,7 @@
 ---
 
 ## The Daily Progress: Why is this split across multiple days?
-> [!IMPORTANT]
-> A **Parking Lot System** is a complex, multi-layered problem with many moving parts (layout, spot allocation, ticketing, fee strategies, payment gateways, exit checks, and concurrency control).
+> **Important:** A **Parking Lot System** is a complex, multi-layered problem with many moving parts (layout, spot allocation, ticketing, fee strategies, payment gateways, exit checks, and concurrency control).
 > 
 > Trying to build the entire system in one go often results in a massive, monolithic class (violating SRP) or code filled with bugs. To manage this complexity, the implementation is split incrementally:
 > - **Day 20:** Clarified requirements, identified entities, drew relationship class diagrams, and discussed design patterns.
@@ -22,8 +21,8 @@
 ## Core OOP & SOLID Concepts Implemented
 
 ### 1. Structure Composition & Aggregation
-- **Composition (Floor ↔ Spot):** A `ParkingFloor` physically owns its `ParkingSpot` collection. If the floor is destroyed, the spots on it must also be deleted.
-- **Aggregation (Lot ↔ Floor):** A `ParkingLot` aggregates multiple `ParkingFloor` levels.
+- **Composition (Floor  Spot):** A `ParkingFloor` physically owns its `ParkingSpot` collection. If the floor is destroyed, the spots on it must also be deleted.
+- **Aggregation (Lot  Floor):** A `ParkingLot` aggregates multiple `ParkingFloor` levels.
 
 ### 2. Single Responsibility Principle (SRP)
 - **`Vehicle`**: Only holds identification and type details of a vehicle.

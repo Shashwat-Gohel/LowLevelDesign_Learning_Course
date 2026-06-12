@@ -10,8 +10,7 @@
 ---
 
 ## The Daily Progress: Incremental Differences from Day 21
-> [!NOTE]
-> Designing a commercial Parking Lot system is a large-scale LLD task. Rather than coding everything at once, we split it step-by-step:
+> **Note:** Designing a commercial Parking Lot system is a large-scale LLD task. Rather than coding everything at once, we split it step-by-step:
 > 
 > | Feature / Aspect | Day 21 (Core Layout) | Day 22 (Ticketing & Rates) |
 > | :--- | :--- | :--- |
@@ -49,8 +48,7 @@
 ---
 
 ## Common mistakes / C++ gotchas in Day 22 (Important Observations!)
-> [!WARNING]
-> While the pricing structure was added, Day 22's code introduces a few classical OOP implementation bugs that must be resolved in future iterations:
+> **Warning:** While the pricing structure was added, Day 22's code introduces a few classical OOP implementation bugs that must be resolved in future iterations:
 
 1. **Shadowed Variable Bug in Constructor:**
    - In `feeCalculator`'s constructor, we see:

@@ -151,7 +151,7 @@ There are four key types of relationships in OOP design:
 - One class **uses** or **knows about** another, but they have **independent lifetimes**. Neither owns the other.
 - Represented as a simple arrow in UML.
 
-**Example:** `Customer` ↔ `Order`
+**Example:** `Customer` <-> `Order`
 - A customer places orders, and an order belongs to a customer.
 - But if you delete a customer's account, the historical order data may still exist in the database for records.
 - They are linked but independently alive.
@@ -164,7 +164,7 @@ There are four key types of relationships in OOP design:
 - A **Whole-Part** relationship where the **part can exist without the whole**.
 - The parent "has" the child, but doesn't exclusively own it.
 
-**Example:** `Restaurant` ↔ `Menu`
+**Example:** `Restaurant` <-> `Menu`
 - A restaurant has a menu.
 - But the *concept* of a menu (the list of dishes and prices) can exist independently — it could be printed and posted outside, or exported to a food aggregator app.
 - If the restaurant closes down, the menu items don't cease to exist.
@@ -177,7 +177,7 @@ There are four key types of relationships in OOP design:
 - The **strongest** form of Whole-Part relationship.
 - The child **cannot exist** without the parent. The parent owns and controls the child's lifecycle.
 
-**Example:** `Order` ↔ `OrderItem`
+**Example:** `Order` <-> `OrderItem`
 - An `OrderItem` (e.g., "2x Paneer Burger") is part of an `Order`.
 - If the order is cancelled and deleted, the order items for that order are also deleted. An `OrderItem` has **no meaning** outside of its parent `Order`.
 
@@ -207,10 +207,10 @@ Payment  (abstract base)
 
 | Relationship | Type | Lifetime | Example |
 |---|---|---|---|
-| Association | Uses-A | Independent | Customer ↔ Order |
-| Aggregation | Has-A (weak) | Part survives whole | Restaurant ↔ Menu |
-| Composition | Has-A (strong) | Part dies with whole | Order ↔ OrderItem |
-| Inheritance | Is-A | Subtype | CardPayment → Payment |
+| Association | Uses-A | Independent | Customer <-> Order |
+| Aggregation | Has-A (weak) | Part survives whole | Restaurant  Menu |
+| Composition | Has-A (strong) | Part dies with whole | Order - OrderItem |
+| Inheritance | Is-A | Subtype | CardPayment  Payment |
 
 ---
 
@@ -274,21 +274,21 @@ You can sketch this on paper in an interview. You don't need polished diagrams �
 
 ## Common LLD Interview Mistakes
 
-### ❌ Mistake 1: Starting to write code immediately
+### Mistake 1: Starting to write code immediately
 The single most common mistake. Candidates hear the problem and immediately start typing class definitions.
 
 **The fix:** Always say out loud: *"Let me first gather requirements and identify entities before writing code."* This alone signals to the interviewer that you think like an engineer, not a coder.
 
 ---
 
-### ❌ Mistake 2: Missing key entities
+### Mistake 2: Missing key entities
 Candidates identify the obvious entities (`Customer`, `Order`) but miss supporting entities like `Notification`, `Review`, or `Address`.
 
 **The fix:** Slow down during the requirement phase. Every noun in the requirements deserves consideration as a potential entity.
 
 ---
 
-### ❌ Mistake 3: Creating God Classes
+### Mistake 3: Creating God Classes
 Putting everything into one massive class (e.g., an `OrderManager` that also handles payment, sends notifications, manages delivery tracking, and updates inventory).
 
 **The fix:** Apply SRP aggressively. If a class is responsible for more than one "thing", split it. Ask: *"What is the ONE thing this class does?"*
@@ -307,14 +307,14 @@ class OrderManager {
 
 ---
 
-### ❌ Mistake 4: Ignoring relationships
+### Mistake 4: Ignoring relationships
 Treating all entity connections as simple "association" without thinking about lifecycle and ownership.
 
 **The fix:** For each pair of related entities, explicitly ask: *"If the parent is deleted, does the child make sense independently?"* — This tells you if it is Aggregation or Composition.
 
 ---
 
-### ❌ Mistake 5: Forcing design patterns everywhere
+### Mistake 5: Forcing design patterns everywhere
 Trying to use Observer, Factory, Strategy, Builder, etc. in every solution even where they are not needed.
 
 **The fix:** Remember — **patterns are solutions to recurring problems, not goals in themselves**. Only introduce a pattern when you can clearly articulate the problem it solves.
@@ -338,7 +338,7 @@ Before writing a single line of code, answer all five of these:
    *(Association, Aggregation, Composition, or Inheritance? Who owns whom?)*
 
 5. **Which SOLID principles and design patterns can help?**
-   *(Is there a payment strategy switch → Strategy Pattern? Multiple object types to create → Factory Pattern?)*
+   *(Is there a payment strategy switch  Strategy Pattern? Multiple object types to create  Factory Pattern?)*
 
 ---
 
@@ -349,7 +349,7 @@ LLD interviews are **not a coding test**. They are a **thinking test**.
 The interviewer wants to see that you can reason about systems the same way senior engineers do. The expected sequence is always:
 
 ```
-Requirements  →  Entities  →  Responsibilities  →  Relationships  →  Design  →  Code
+Requirements    Entities    Responsibilities    Relationships    Design    Code
 ```
 
 | Phase | Output |
@@ -361,8 +361,7 @@ Requirements  →  Entities  →  Responsibilities  →  Relationships  →  Des
 | Design | Interfaces, abstract classes, applied SOLID and patterns |
 | Code | The final, clean C++ implementation |
 
-> [!IMPORTANT]
-> This framework will be used for **every design problem from Day 19 onwards**. Every solution will begin with requirements, entities, and relationships before a single line of code is written.
+> **Important:** This framework will be used for **every design problem from Day 19 onwards**. Every solution will begin with requirements, entities, and relationships before a single line of code is written.
 
 ---
 

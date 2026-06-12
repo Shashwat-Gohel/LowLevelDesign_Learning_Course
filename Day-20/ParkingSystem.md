@@ -1,6 +1,6 @@
 # Parking Lot System - Complete LLD Interview Guide
 
-## 📌 Problem Statement
+## Problem Statement
 
 Design a robust, scalable Low-Level Design (LLD) for a **Parking Lot System**.
 
@@ -14,7 +14,7 @@ The system must support the following core capabilities:
 
 ---
 
-## 🧭 How to Answer in an LLD Interview
+## How to Answer in an LLD Interview
 
 When an interviewer asks you to **"Design a Parking Lot System"**, **DO NOT** start writing classes immediately. Follow this structured roadmap to demonstrate deep low-level design thinking:
 
@@ -32,7 +32,7 @@ flowchart TD
 
 ---
 
-## 🛠️ Step 1: Requirement Clarification
+## Step 1: Requirement Clarification
 
 Before writing any code, clarify the scope with your interviewer. Below are standard questions and target assumptions for an MVP:
 
@@ -46,7 +46,7 @@ Before writing any code, clarify the scope with your interviewer. Below are stan
 
 ---
 
-## 🏷️ Step 2: Identify Entities
+## Step 2: Identify Entities
 
 Extract entities by focusing on the **nouns** in the requirements. 
 
@@ -61,7 +61,7 @@ Extract entities by focusing on the **nouns** in the requirements.
 
 ---
 
-## 📋 Step 3: Responsibility Assignment
+## Step 3: Responsibility Assignment
 
 Ensure each class has a clear boundary and respects the **Single Responsibility Principle (SRP)**.
 
@@ -70,7 +70,7 @@ Ensure each class has a clear boundary and respects the **Single Responsibility 
   * Coordinates floors and tracks overall parking lot metadata.
   * Facilitates finding available spots.
   * Directs vehicle parking and removal actions.
-* **❌ Should NOT:**
+* ****Incorrect:** Should NOT:**
   * Calculate fees or process payments directly (delegated to separate modules to avoid violating SRP).
 
 ### `ParkingFloor`
@@ -101,7 +101,7 @@ Ensure each class has a clear boundary and respects the **Single Responsibility 
 
 ---
 
-## 🔗 Step 4: Relationship Modeling
+## Step 4: Relationship Modeling
 
 Understanding and diagramming relationship cardinalities is crucial for showing senior-level maturity.
 
@@ -152,14 +152,14 @@ classDiagram
 ```
 
 ### Key Relationships Explained:
-* **Association (Ticket ↔ Vehicle):** A ticket points to a vehicle. Both can exist independently outside of this specific action.
-* **Aggregation (ParkingLot ↔ ParkingFloor):** A parking lot aggregates multiple floors. If a parking lot company closes down, the physical floors (building structure) can theoretically survive or be repurposed.
-* **Composition (ParkingFloor ↔ ParkingSpot):** A floor physically owns spots. If a floor is demolished, all spots on that floor are destroyed.
+* **Association (Ticket <-> Vehicle):** A ticket points to a vehicle. Both can exist independently outside of this specific action.
+* **Aggregation (ParkingLot - ParkingFloor):** A parking lot aggregates multiple floors. If a parking lot company closes down, the physical floors (building structure) can theoretically survive or be repurposed.
+* **Composition (ParkingFloor - ParkingSpot):** A floor physically owns spots. If a floor is demolished, all spots on that floor are destroyed.
 * **Inheritance (Vehicle Base):** `Car`, `Bike`, and `Truck` extend the `Vehicle` base class using the `IS-A` relationship.
 
 ---
 
-## ⚡ Step 5: Identify Behaviors
+## Step 5: Identify Behaviors
 
 Actions and state changes within the system map to class methods:
 
@@ -178,7 +178,7 @@ Actions and state changes within the system map to class methods:
 
 ---
 
-## 🏛️ SOLID Principles Applied
+## SOLID Principles Applied
 
 Integrating SOLID principles elevates your design response during the interview:
 
@@ -202,7 +202,7 @@ Integrating SOLID principles elevates your design response during the interview:
 
 ---
 
-## 🎨 Design Patterns Used
+## Design Patterns Used
 
 ### 1. Strategy Pattern (Crucial)
 * **Problem:** Different vehicles have different fee structures, which may also change based on days (e.g. weekends, holidays, peak-hour surcharges).
@@ -223,7 +223,7 @@ Integrating SOLID principles elevates your design response during the interview:
 
 ---
 
-## 🙋 Common Interview Follow-up Questions
+## Common Interview Follow-up Questions
 
 ### Q1: How would you support Electric Vehicles (EVs) and charging spots?
 > Create an `ElectricVehicle` class extending `Vehicle` and design a specialized `ElectricParkingSpot` containing a `ChargingPoint` component. This adheres to the **Open-Closed Principle (OCP)** without changing core spot allocation.
@@ -242,27 +242,23 @@ Integrating SOLID principles elevates your design response during the interview:
 
 ---
 
-## ⚠️ Common Mistakes to Avoid
+## Common Mistakes to Avoid
 
-> [!WARNING]
-> **Mistake 1: The Monolithic ParkingLot Class**
+> **Warning:** **Mistake 1: The Monolithic ParkingLot Class**
 > Making the `ParkingLot` class do everything (parking slots, payment processing, tickets, calculations). Ensure responsibilities are segregated (SRP).
 
-> [!WARNING]
-> **Mistake 4: Hardcoding Fee Calculations**
+> **Warning:** **Mistake 4: Hardcoding Fee Calculations**
 > Writing direct calculation methods within the vehicle or spot classes. Use the **Strategy Pattern** to keep pricing models clean and interchangeable.
 
-> [!WARNING]
-> **Mistake 3: Hardcoding Vehicle Type Checks**
+> **Warning:** **Mistake 3: Hardcoding Vehicle Type Checks**
 > Using conditional logic like `if (vehicleType == "Car")` rather than using polymorphism and delegating specific behaviors to class designs.
 
-> [!WARNING]
-> **Mistake 2: Missing Ticket Object**
+> **Warning:** **Mistake 2: Missing Ticket Object**
 > Failing to create a `Ticket` domain object, making it impossible to audit entry/exit times, spots, or calculation structures cleanly.
 
 ---
 
-## 🏁 Final Interview Summary
+## Final Interview Summary
 
 When asked to design a Parking Lot system, approach the problem sequentially:
 1. **Clarify Requirements** (Vehicle types, structure, fees, reservations).
