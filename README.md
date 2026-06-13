@@ -45,17 +45,17 @@ Each `Day-*` folder includes:
 | Day-17 | Adapter Design Pattern| [`Day-17`](Day-17) |
 | Day-18 | UML, Requirement Analysis & LLD Design Thinking| [`Day-18`](Day-18) |
 | Day-19 | Library Management System | [`Day-19`](Day-19) |
-| Day-20 | Parking Lot System & LLD Interview Cheat Sheet (Master Key) | [`Day-20`](Day-20) |
-| Day-21 | ATM System | [`Day-21`](Day-21) |
-| Day-22 | | [`Day-22`](Day-22) |
-| Day-23 | | [`Day-23`](Day-23) |
-| Day-24 | | [`Day-24`](Day-24) |
-| Day-25 | | [`Day-25`](Day-25) |
-| Day-26 | | [`Day-26`](Day-26) |
-| Day-27 | | [`Day-27`](Day-27) |
-| Day-28 | | [`Day-28`](Day-28) |
-| Day-29 | | [`Day-29`](Day-29) |
-| Day-30 | | [`Day-30`](Day-30) |
+| Day-20 | MasterKey Any LLD Interview Design Questions and Answers | [`Day-20`](Day-20) |
+| Day-21 | Parking Lot System: Core Structure & Domain Modeling | [`Day-21`](Day-21) |
+| Day-22 | Parking Lot System: Ticketing & Pricing Strategies| [`Day-22`](Day-22) |
+| Day-23 | ATM System Design: LLD Core Architecture (SDE-1 Revision Guide)| [`Day-23`](Day-23) |
+| Day-24 | Movie Ticket Booking System (LLD Interview)| [`Day-24`](Day-24) |
+| Day-25 | Hotel Management System - SDE 1 Interview Revision Notes| [`Day-25`](Day-25) |
+| Day-26 | Cab Booking System (Uber / Ola) - LLD Interview| [`Day-26`](Day-26) |
+| Day-27 | Splitwise (Expense Sharing System) - LLD Interview| [`Day-27`](Day-27) |
+| Day-28 | E-Commerce System (Amazon / Flipkart) - LLD Interview| [`Day-28`](Day-28) |
+| Day-29 | Universal LLD Interview Framework| [`Day-29`](Day-29) |
+| Day-30 | TOP Interview Question For Each Topic Learned| [`Day-30`](Day-30) |
 
 ## How to use this repo (revision mode)
 
